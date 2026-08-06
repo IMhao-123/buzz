@@ -8,15 +8,23 @@ import {
   KIND_MANAGED_AGENT,
   KIND_PERSONA,
   KIND_TEAM,
+  KIND_TEAM_CATALOG,
 } from "@/shared/constants/kinds";
 
-// Persona/team/managed-agent projections (upserts) plus kind:5 NIP-09
-// deletions, so a tombstone published by another device also removes the
-// local record here.
+// Persona/team/managed-agent projections (upserts), the owner's own team
+// catalog heads (30178), plus kind:5 NIP-09 deletions, so a tombstone published
+// by another device also removes the local record here.
+//
+// The 30178 head has no local record — it is retained only as this device's
+// publication witness (`reconcile_inbound_team_catalog`), so a second device's
+// boot reconcile and interactive refresh have a row to supersede or retract.
+// Without it, device B never learns device A published, and B's later edit or
+// delete cannot update A's discoverable catalog entry.
 const PERSONA_SYNC_KINDS = [
   KIND_PERSONA,
   KIND_TEAM,
   KIND_MANAGED_AGENT,
+  KIND_TEAM_CATALOG,
   KIND_DELETION,
 ];
 

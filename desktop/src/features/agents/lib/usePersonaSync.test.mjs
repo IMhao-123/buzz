@@ -7,6 +7,7 @@ import {
   KIND_MANAGED_AGENT,
   KIND_PERSONA,
   KIND_TEAM,
+  KIND_TEAM_CATALOG,
 } from "@/shared/constants/kinds";
 import {
   coalesceManagedAgentBackfill,
@@ -17,6 +18,7 @@ const EXPECTED_KINDS = [
   KIND_PERSONA,
   KIND_TEAM,
   KIND_MANAGED_AGENT,
+  KIND_TEAM_CATALOG,
   KIND_DELETION,
 ];
 
