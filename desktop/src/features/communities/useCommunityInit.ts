@@ -34,6 +34,7 @@ import { resetAgentObserverStore } from "@/features/agents/observerRelayStore";
 import { resetAvatarPresentations } from "@/features/profile/avatarPresentationStore";
 import { resetAvatarProfileSync } from "@/features/profile/avatarProfileSync";
 import { resetSidebarRelayConnectionCardState } from "@/features/sidebar/ui/useSidebarRelayConnectionCard";
+import { resetChannelWindowPrefetches } from "@/features/messages/lib/channelWindowPrefetches";
 import { resetChannelSwitchTrace } from "@/shared/lib/channelSwitchPerf";
 import { clearMarkdownNodeCache } from "@/shared/ui/markdown/nodeCache";
 import { resetMessageLinkMetadataCache } from "@/shared/ui/markdown/useMessageLinkMetadata";
@@ -62,6 +63,7 @@ async function resetCommunityState({
   // async teardown window — queued frame callbacks could still record against
   // it, and a rejection below would skip any reset placed after the await.
   resetChannelSwitchTrace();
+  resetChannelWindowPrefetches();
   await resetNavigationDeepLinkDrain();
   resetRateLimitGate();
   clearAllDrafts();
